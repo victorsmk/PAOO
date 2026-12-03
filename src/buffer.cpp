@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <stdexcept>
 #include <utility>
+#include <ostream>
 
 namespace paoo
 {
@@ -51,7 +52,7 @@ namespace paoo
         ++liveBlocks();
         ++copyCount();
 
-        return *this; 
+        return *this;
     }
 
     Buffer &Buffer::operator=(Buffer &&other) noexcept
@@ -101,6 +102,45 @@ namespace paoo
         if (index >= size_)
             throw std::out_of_range("Buffer::set");
         data_[index] = value;
+    }
+
+    int &Buffer::operator[](std::size_t index) { return data_[index]; }
+    const int &Buffer::operator[](std::size_t index) const { return data_[index]; }
+
+    Buffer &Buffer::operator+=(const Buffer &other)
+    {
+        if (size_ != other.size_)
+            throw std::invalid_argument("Buffer::operator+=: size mismatch");
+        for (std::size_t i = 0; i < size_; ++i)
+            data_[i] += other.data_[i];
+        return *this;
+    }
+
+    Buffer operator+(const Buffer &left, const Buffer &right)
+    {
+        Buffer result(left);
+        result += right;
+        return result;
+    }
+
+    bool operator==(const Buffer &left, const Buffer &right)
+    {
+        if (left.size() != right.size())
+            return false;
+        for (std::size_t i = 0; i < left.size(); ++i)
+            if (left[i] != right[i])
+                return false;
+        return true;
+    }
+
+    bool operator!=(const Buffer &left, const Buffer &right) { return !(left == right); }
+
+    std::ostream &operator<<(std::ostream &out, const Buffer &buffer)
+    {
+        out << buffer.name() << " [";
+        for (std::size_t i = 0; i < buffer.size(); ++i)
+            out << (i ? ", " : "") << buffer[i];
+        return out << "]";
     }
 
 } // namespace paoo

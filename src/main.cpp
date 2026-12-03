@@ -13,6 +13,9 @@ int main(int argc, char *argv[])
     paoo::demoMoveConstructor();
     paoo::demoCompilerGeneratedFunctions();
     paoo::demoAssignment(arg == "self-assign");
+    paoo::demoResourceManagement();
+    paoo::demoOperatorsAndPolymorphism();
+    paoo::demoThreads();
 
     return 0;
 }

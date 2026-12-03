@@ -3,7 +3,6 @@
 
 namespace paoo
 {
-
     void demoEncapsulation();
     void demoInitializerList();
     void demoDestructor();
@@ -11,6 +10,9 @@ namespace paoo
     void demoMoveConstructor();
     void demoCompilerGeneratedFunctions();
     void demoAssignment(bool selfAssign);
+    void demoResourceManagement();
+    void demoOperatorsAndPolymorphism();
+    void demoThreads();
 
 } // namespace paoo
 
